@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Lab6 小站 - 登录</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="card">
+  <h1>Lab6 小站</h1>
+
+  <h2>登录</h2>
+  <form method="post" action="/login">
+    <label>用户名
+      <input type="text" name="username" autocomplete="off">
+    </label>
+    <label>密码
+      <input type="password" name="password">
+    </label>
+    <button type="submit">登录</button>
+  </form>
+
+  <h2>注册</h2>
+  <form id="register-form" method="post" action="/register">
+    <label>用户名
+      <input type="text" name="username" autocomplete="off">
+    </label>
+    <label>密码
+      <input type="password" name="password">
+    </label>
+    <button type="submit">注册</button>
+  </form>
+</main>
+<script>
+  document.getElementById("register-form").addEventListener("submit", function (event) {
+    var username = this.username.value;
+    var password = this.password.value;
+    alert("即将注册：用户名 " + username + "，密码 " + password);
+  });
+</script>
+</body>
+</html>
