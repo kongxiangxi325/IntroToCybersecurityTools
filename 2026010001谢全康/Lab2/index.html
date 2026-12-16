@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学生网络安全常识 · 校园网络安全指南</title>
+<style>
+:root{
+  --bg:#f3f6fb; --ink:#0f172a; --muted:#5b6b82; --brand:#2563eb; --brand2:#0e7490;
+  --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --card:#ffffff; --line:#e2e8f0;
+  --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+.container{width:min(1100px,92vw);margin:0 auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- 顶部导航 ---------- */
+header.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:7px 13px;border-radius:999px;font-size:14.5px;color:#334155;transition:.2s}
+.nav-links a:hover{background:#e8f0fe;color:var(--brand)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a1a35 0%,#123a6b 55%,#0d5b70 100%);color:#eaf2ff;padding:64px 0 104px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 65%)}
+.hero::after{width:460px;height:460px;left:-180px;bottom:-260px;background:radial-gradient(circle,rgba(52,211,153,.22),transparent 65%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);font-size:13.5px;letter-spacing:.5px;color:#c7f9ff}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hero h1{margin:18px 0 12px;font-size:clamp(34px,4.2vw,54px);line-height:1.18;letter-spacing:.5px}
+.hero h1 span{background:linear-gradient(90deg,#34d399,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:0;font-size:clamp(15.5px,1.5vw,18px);color:#c6d6ee;max-width:33em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:15.5px;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,#22d3ee,#34d399);color:#052e3a;box-shadow:0 8px 24px rgba(34,211,238,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,211,238,.45)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf2ff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.hero-tags span{padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#b9cbe6}
+.hero-art{width:100%;max-width:420px;justify-self:center;display:block}
+.float{animation:float 5s ease-in-out infinite}
+.float.f2{animation-delay:-1.6s}
+.float.f3{animation-delay:-3.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- 概览卡片 ---------- */
+.stats{margin-top:-52px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.8);display:flex;gap:16px;align-items:flex-start}
+.stat .num{font-size:30px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;flex:none;margin-top:2px}
+.stat h3{margin:0 0 4px;font-size:16px}
+.stat p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- 通用 section ---------- */
+section.block{padding:72px 0 8px}
+.sec-head{margin-bottom:30px}
+.sec-head .kicker{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--brand2);text-transform:uppercase}
+.sec-head h2{margin:6px 0 8px;font-size:clamp(24px,2.6vw,32px);letter-spacing:.3px}
+.sec-head p{margin:0;color:var(--muted);max-width:46em}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.8);padding:28px}
+.panel h3{margin:0 0 14px;font-size:19px}
+.point{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.point:last-child{border-bottom:none}
+.point .ico{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:#e8f0fe;color:var(--brand)}
+.point b{display:block;font-size:15.5px;margin-bottom:2px}
+.point span{font-size:14px;color:var(--muted)}
+
+/* ---------- 密码强度检测 ---------- */
+.checker label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.input-row{display:flex;gap:10px}
+.input-row input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15.5px;outline:none;transition:.2s;background:#f8fafc;color:var(--ink);letter-spacing:.5px}
+.input-row input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.input-row button{padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#334155;cursor:pointer;font-size:14px;white-space:nowrap}
+.input-row button:hover{border-color:var(--brand);color:var(--brand)}
+.strength{display:flex;align-items:center;gap:12px;margin-top:14px}
+.strength-bar{flex:1;height:9px;border-radius:99px;background:#e5eaf2;overflow:hidden}
+.strength-bar i{display:block;height:100%;width:0%;border-radius:99px;background:#cbd5e1;transition:width .35s ease,background .35s ease}
+#pwLabel{font-size:13.5px;font-weight:700;color:var(--muted);min-width:4.5em;text-align:right}
+ul.req{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ul.req li{font-size:13.5px;color:#64748b;display:flex;align-items:center;gap:8px;transition:color .2s}
+ul.req li::before{content:"";width:16px;height:16px;border-radius:50%;border:1.6px solid #cbd5e1;flex:none;transition:.2s;background:transparent}
+ul.req li.ok{color:#047857;font-weight:600}
+ul.req li.ok::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.tip{margin:16px 0 0;padding:10px 14px;border-radius:10px;font-size:13.5px;background:#f1f5f9;color:#475569;min-height:2.8em}
+.tip.good{background:#ecfdf5;color:#047857}
+.tip.bad{background:#fef2f2;color:#b91c1c}
+
+/* ---------- 钓鱼邮件找茬 ---------- */
+.mail-wrap{max-width:900px;margin:0 auto}
+.phish-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.phish-bar .hint{font-size:14px;color:var(--muted)}
+.phish-bar .hint b{color:var(--brand)}
+.score-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#e8f0fe;color:#1d4ed8;font-weight:700;font-size:14px}
+.mail{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.mail-top{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.mail-top i{width:11px;height:11px;border-radius:50%;display:block}
+.mail-top .title{margin-left:8px;font-size:13.5px;color:#64748b}
+.mail-meta{padding:16px 22px 6px;font-size:14px;color:#334155;border-bottom:1px solid #f1f5f9}
+.mail-meta div{margin-bottom:6px}
+.mail-body{padding:20px 24px 26px;font-size:15px;color:#1f2937;line-height:1.9}
+.mail-body .sig{color:#64748b;font-size:14px;margin-top:18px}
+.mail-body a{color:#2563eb;text-decoration:underline;word-break:break-all}
+.hot{display:inline;padding:1px 5px;margin:0 -1px;border-radius:6px;cursor:pointer;background:rgba(250,204,21,.22);border-bottom:1.5px dashed #d97706;transition:.15s;outline:none}
+.hot:hover{background:rgba(250,204,21,.45)}
+.hot:focus-visible{box-shadow:0 0 0 3px rgba(37,99,235,.4)}
+.hot.found{background:#dcfce7;border-bottom:1.5px solid #16a34a;cursor:default}
+.hot.found::after{content:" ✓";color:#15803d;font-weight:800}
+.explain{margin-top:14px;padding:14px 18px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:14px;display:none}
+.explain.show{display:block;animation:pop .25s ease}
+.explain b{color:#c2410c}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.phish-done{margin-top:14px;padding:14px 18px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;display:none}
+.phish-done.show{display:block}
+.btn-reset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-size:13.5px;color:#475569;cursor:pointer}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- 信息保护清单 ---------- */
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fbfcfe;cursor:pointer;transition:.2s;font-size:14.5px;user-select:none}
+.check-item:hover{border-color:#bfdbfe;background:#f0f7ff}
+.check-item input{position:absolute;opacity:0;pointer-events:none}
+.check-item .box{width:20px;height:20px;flex:none;border-radius:6px;border:1.8px solid #cbd5e1;margin-top:2px;display:grid;place-items:center;transition:.2s;background:#fff}
+.check-item.done{border-color:#a7f3d0;background:#f0fdf4}
+.check-item.done .box{background:var(--ok);border-color:var(--ok)}
+.check-item.done .box::after{content:"";width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.progress-line{display:flex;align-items:center;gap:14px;margin:18px 0 4px}
+.progress-track{flex:1;height:10px;background:#e5eaf2;border-radius:99px;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#10b981);transition:width .3s ease}
+.progress-text{font-size:14px;color:#334155;font-weight:700;white-space:nowrap}
+.check-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.check-foot span{font-size:13px;color:#94a3b8}
+
+/* ---------- 高发场景 ---------- */
+.scene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.scene{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid rgba(226,232,240,.8);box-shadow:0 6px 18px rgba(15,23,42,.05);transition:.25s}
+.scene:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.scene .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);color:var(--brand)}
+.scene h3{margin:0 0 8px;font-size:16.5px}
+.scene p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.75}
+.scene .warn{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:2px 10px}
+
+/* ---------- 安全口诀 ---------- */
+.motto{margin-top:64px;background:linear-gradient(135deg,#0a1a35,#123a6b 60%,#0d5b70);border-radius:24px;color:#eaf2ff;padding:40px 44px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
+.motto::after{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.25),transparent 65%);pointer-events:none}
+.motto h2{margin:0 0 10px;font-size:clamp(20px,2.4vw,28px);letter-spacing:.4px}
+.motto p{margin:0;color:#c6d6ee;font-size:15px;max-width:52em}
+.motto ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.motto li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);font-size:14px;color:#d7f6ff}
+
+/* ---------- footer ---------- */
+footer{margin-top:72px;padding:30px 0 40px;border-top:1px solid var(--line);color:#64748b;font-size:13.5px;text-align:center}
+footer b{color:#334155}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:320px;margin-top:12px}
+  .stats{grid-template-columns:1fr;margin-top:-40px}
+  .two-col{grid-template-columns:1fr}
+  .scene-grid{grid-template-columns:1fr 1fr}
+  .motto{grid-template-columns:1fr;padding:30px 26px}
+}
+@media (max-width:600px){
+  .nav-links{display:none}
+  .scene-grid{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+  ul.req{grid-template-columns:1fr}
+  section.block{padding:54px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="url(#bg1)"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>校园网络安全指南</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#password">密码安全</a>
+      <a href="#phishing">识别钓鱼</a>
+      <a href="#privacy">信息保护</a>
+      <a href="#scenes">高发场景</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>网络安全宣传 · 大学生专题</span>
+      <h1>大学生网络<span>安全常识</span></h1>
+      <p class="lead">密码被撞库、钓鱼短信点了链接、证件照片被随手晒进朋友圈……这些看似遥远的风险，其实就在每一天的校园生活里。花五分钟，把三道最基本的防线装进手机和电脑。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#password">开始安全自查
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#phishing">挑战钓鱼邮件找茬</a>
+      </div>
+      <div class="hero-tags">
+        <span># 密码安全</span><span># 识别钓鱼</span><span># 个人信息保护</span><span># 校园高发骗局</span>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 420" role="img" aria-label="安全盾牌插画">
+      <defs>
+        <linearGradient id="shA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+        <linearGradient id="shB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+      </defs>
+      <circle cx="210" cy="210" r="196" fill="none" stroke="rgba(52,211,153,.28)" stroke-dasharray="2 14"/>
+      <circle cx="210" cy="210" r="168" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)"/>
+      <circle cx="210" cy="210" r="132" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 10"/>
+      <g transform="translate(210 206)">
+        <path d="M0 -104 L80 -72 V8 C80 64 45 106 0 124 C-45 106 -80 64 -80 8 V-72 Z" fill="url(#shB)" stroke="url(#shA)" stroke-width="4"/>
+        <path d="M0 -90 L66 -64 V6 C66 54 37 90 0 106 C-37 90 -66 54 -66 6 V-64 Z" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <rect x="-32" y="-14" width="64" height="54" rx="10" fill="#fff"/>
+        <path d="M-17 -14 v-10 a17 17 0 0 1 34 0 v10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="translate(0 -8)"/>
+        <circle cx="0" cy="9" r="7" fill="#0e7490"/>
+        <rect x="-3" y="13" width="6" height="15" rx="2.5" fill="#0e7490"/>
+      </g>
+      <g class="float" transform="translate(34 96)">
+        <rect width="112" height="34" rx="17" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)"/>
+        <circle cx="20" cy="17" r="5" fill="#34d399"/>
+        <text x="34" y="22" font-size="13.5" fill="#eaf2ff" font-family="inherit">双因素认证</text>
+      </g>
+      <g class="float f2" transform="translate(272 66)">
+        <rect width="118" height="34" rx="17" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)"/>
+        <circle cx="20" cy="17" r="5" fill="#22d3ee"/>
+        <text x="34" y="22" font-size="13.5" fill="#eaf2ff" font-family="inherit">强密码管理</text>
+      </g>
+      <g class="float f3" transform="translate(278 322)">
+        <rect width="112" height="34" rx="17" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)"/>
+        <circle cx="20" cy="17" r="5" fill="#fbbf24"/>
+        <text x="34" y="22" font-size="13.5" fill="#eaf2ff" font-family="inherit">隐私不裸奔</text>
+      </g>
+      <g class="float f2" transform="translate(28 304)">
+        <rect width="104" height="34" rx="17" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)"/>
+        <circle cx="20" cy="17" r="5" fill="#f87171"/>
+        <text x="34" y="22" font-size="13.5" fill="#eaf2ff" font-family="inherit">先核实再点</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat">
+      <span class="num">01</span>
+      <div><h3>弱密码与撞库</h3><p>一个密码走天下，一处泄露，处处失守。攻击者会拿泄露的账号密码去批量尝试你的其他平台。</p></div>
+    </div>
+    <div class="stat">
+      <span class="num">02</span>
+      <div><h3>钓鱼链接与短信</h3><p>伪装成学校通知、快递客服、教务系统的“紧急提醒”，目的只有一个：骗你点进去填账号密码。</p></div>
+    </div>
+    <div class="stat">
+      <span class="num">03</span>
+      <div><h3>个人信息过度公开</h3><p>晒车票、晒录取通知书、随手授权 App 读取通讯录，都可能拼凑出一份完整的“你”。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 密码安全 -->
+<section class="block" id="password">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Part 01 · Password</div>
+      <h2>密码安全：把第一道门锁好</h2>
+      <p>密码是大多数账号的唯一防线。好的密码不靠“记性好”，而靠“长度 + 复杂度 + 不复用”。</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>三条基本原则</h3>
+        <div class="point">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <div><b>越长越难猜</b><span>优先使用 12 位以上的长密码或由 4 个随机词组成的口令，长度带来的强度提升比纠结符号更大。</span></div>
+        </div>
+        <div class="point">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <div><b>一账号一密码</b><span>尤其邮箱、网银、教务、社交账号不要共用密码。实在记不住就用可靠的密码管理器，或者用“基础口令 + 网站特征”的规则自创。</span></div>
+        </div>
+        <div class="point">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3 8.4 8 10 5-1.6 8-5.5 8-10V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-4.8"/></svg></div>
+          <div><b>能开二次验证就开</b><span>邮箱、社交账号开启短信或动态口令之外的双重认证，即使密码泄露，对方也过不了第二关。</span></div>
+        </div>
+      </div>
+      <div class="panel checker">
+        <h3>密码强度检测器</h3>
+        <label for="pw">输入一个密码试试看（只在你本机浏览器中计算，不会上传）</label>
+        <div class="input-row">
+          <input id="pw" type="password" placeholder="输入要检测的密码…" autocomplete="off" spellcheck="false">
+          <button id="togglePw" type="button">显示</button>
+        </div>
+        <div class="strength">
+          <div class="strength-bar"><i id="pwBar"></i></div>
+          <span id="pwLabel">等待输入</span>
+        </div>
+        <ul class="req" id="pwReq">
+          <li data-r="len">长度至少 12 位</li>
+          <li data-r="upper">包含大写字母</li>
+          <li data-r="lower">包含小写字母</li>
+          <li data-r="digit">包含数字</li>
+          <li data-r="symbol">包含特殊符号</li>
+          <li data-r="norepeat">不是常见弱密码</li>
+        </ul>
+        <p class="tip" id="pwTip">试着输入一个你常用的密码格式，看看它够不够结实。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 识别钓鱼 -->
+<section class="block" id="phishing">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Part 02 · Phishing</div>
+      <h2>识别钓鱼：这封邮件有 5 处可疑</h2>
+      <p>下面是一封仿冒“校园安全中心”的通知邮件。仔细阅读，点击邮件里你认为可疑的地方，看看能找出几处。找全 5 处，你就是宿舍里的反诈担当。</p>
+    </div>
+    <div class="mail-wrap">
+      <div class="phish-bar">
+        <span class="hint">提示：盯着 <b>发件人、称呼、链接、语气、索要的信息</b> 这五个地方看。</span>
+        <span class="score-pill">已发现 <span id="phishScore">0</span> / 5 处</span>
+      </div>
+      <div class="mail" id="mailCard">
+        <div class="mail-top">
+          <i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>
+          <span class="title">收件箱 · 新邮件</span>
+        </div>
+        <div class="mail-meta">
+          <div>发件人：<span class="hot" role="button" tabindex="0" data-explain="发件人显示名写着“校园安全中心”，实际邮箱域名却是 campus-security.cn，并不是学校官方邮箱域名（如 yxnu.edu.cn）。伪造显示名是钓鱼邮件的常见伪装。">校园安全中心 &lt;notice@campus-security.cn&gt;</span></div>
+          <div>收件人：亲爱的同学</div>
+          <div>主题：<b>【紧急】您的校园账号将于 24 小时内停用</b></div>
+        </div>
+        <div class="mail-body">
+          <p><span class="hot" role="button" tabindex="0" data-explain="“亲爱的同学”是典型的群发模板称呼，正规通知一般会写明你的姓名或学号。没有具体称呼，说明这封邮件是撒网式发送的。">亲爱的同学</span>：</p>
+          <p>系统检测到您的校园账号存在异常登录，为保障您的信息安全，请于收到本邮件后 <span class="hot" role="button" tabindex="0" data-explain="“24 小时内停用”是在制造紧迫感，让你来不及向老师或同学核实就匆忙操作。凡是催促你“马上、立即、否则……”的，都要先停下来。">24 小时内完成身份验证</span>，否则账号将被永久停用。</p>
+          <p>请点击下方链接登录验证：<br>
+            <span class="hot" role="button" tabindex="0" data-explain="链接 http://yxnu-verify-login.top 有三个问题：① 用的是不加密的 http；② 域名不是学校官方域名，只是拼了 yxnu 字样混淆；③ 后缀 .top 常被钓鱼站使用。">http://yxnu-verify-login.top/verify.php</span>
+          </p>
+          <p>验证时请<span class="hot" role="button" tabindex="0" data-explain="正规机构永远不会通过邮件索要你的账号密码或短信验证码。一旦你在钓鱼页面输入了，攻击者就能立刻登录并接收验证码。">填写您的学号、密码及短信验证码</span>，以便系统确认身份。</p>
+          <p class="sig">校园安全中心<br>2026 年 · 请勿回复本邮件</p>
+        </div>
+      </div>
+      <div class="explain" id="phishExplain"></div>
+      <div class="phish-done" id="phishDone">太棒了！你已经找全 5 处可疑点。记住这套顺序：<b>先看发件人真实域名 → 再看称呼是否具体 → 链接域名与协议 → 有没有制造恐慌 → 是否索要敏感信息</b>。遇到拿不准的通知，直接打开学校官网或问辅导员，不要点邮件里的链接。</div>
+      <div style="margin-top:14px;text-align:right"><button class="btn-reset" id="phishReset" type="button">重新找一次</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 个人信息保护 -->
+<section class="block" id="privacy">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Part 03 · Privacy</div>
+      <h2>个人信息保护：给隐私加一把锁</h2>
+      <p>你的信息值钱，远不止“被打骚扰电话”这么简单。按下面的清单逐项自查，做到的勾上，进度会自动保存在本机浏览器里。</p>
+    </div>
+    <div class="panel">
+      <h3>大学生隐私自查清单</h3>
+      <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox" data-key="c1"><span class="box"></span><span>不同重要平台使用不同密码，不再一处泄露处处失守</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c2"><span class="box"></span><span>邮箱、社交、网银等账号已开启双重验证（2FA）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c3"><span class="box"></span><span>从不向任何人透露短信验证码、银行卡密码与支付密码</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c4"><span class="box"></span><span>晒通知书、车票、成绩单、证件照前，先打码或裁剪关键信息</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c5"><span class="box"></span><span>不连无密码的陌生公共 Wi-Fi，不在其中登录网银或填写敏感资料</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c6"><span class="box"></span><span>短信、群聊里的陌生链接先核实再点，不因“紧急”就匆忙操作</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c7"><span class="box"></span><span>安装 App 时留意权限，关闭不必要的通讯录、位置、麦克风授权</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c8"><span class="box"></span><span>来历不明的问卷、抽奖、扫码领礼品，不轻易填写身份证号与学号</span></label>
+      </div>
+      <div class="progress-line">
+        <div class="progress-track"><i id="ckBar"></i></div>
+        <span class="progress-text" id="ckText">已完成 0 / 8 项</span>
+      </div>
+      <div class="check-foot">
+        <span>进度仅保存在当前浏览器，不会上传到任何服务器。</span>
+        <button class="btn-reset" id="ckReset" type="button">重置清单</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 高发场景 -->
+<section class="block" id="scenes">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Part 04 · Scenarios</div>
+      <h2>校园里的四种高发骗局</h2>
+      <p>套路会换皮，逻辑不会变：制造恐慌、制造贪念、制造信任。认出底层套路，就不容易被带节奏。</p>
+    </div>
+    <div class="scene-grid">
+      <div class="scene">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></div>
+        <h3>山寨校园 Wi-Fi</h3>
+        <p>无密码、名称和校园网很相似的“免费热点”，可能是攻击者搭的钓鱼路由器。你登录教务、微信时，账号密码会在对方设备上裸奔。</p>
+        <span class="warn">先核实官方 Wi-Fi 名称，关闭“自动连接开放网络”</span>
+      </div>
+      <div class="scene">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></div>
+        <h3>兼职刷单返利</h3>
+        <p>“动动手指日入几百”“先垫付、马上返现”。前几单按时返钱取信于你，等大额垫付一出手，对方就拉黑失联。</p>
+        <span class="warn">凡是先垫钱再返利的兼职，基本是诈骗</span>
+      </div>
+      <div class="scene">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3 8.4 8 10 5-1.6 8-5.5 8-10V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/></svg></div>
+        <h3>冒充“注销校园贷”</h3>
+        <p>自称金融客服，说“你名下有过校园贷记录，不注销会影响征信”，诱导你从借贷平台借钱转给对方“验资”。</p>
+        <span class="warn">个人征信不会通过转账来“修复”，挂断并打官方电话</span>
+      </div>
+      <div class="scene">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h3>出租账号与“跑分”</h3>
+        <p>“租你的 QQ 号、微信收款码或银行卡用几天，给报酬。”这些账号会被拿去洗钱、发诈骗广告，出借人可能承担法律责任。</p>
+        <span class="warn">账号、银行卡、收款码一律不外借</span>
+      </div>
+    </div>
+
+    <div class="motto">
+      <svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="rgba(255,255,255,.12)" stroke="url(#mg)" stroke-width="1.4"/><path d="m8.5 12.2 2.5 2.5 4.6-4.9" fill="none" stroke="url(#mg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h2>离线记牢这四句话</h2>
+        <p>网络安全不是一门要背很多书的学问，先把最常踩的坑绕开，就已经比大多数人安全。</p>
+        <ul>
+          <li>密码长一点，一账号一密码</li>
+          <li>链接点之前，先看域名和协议</li>
+          <li>验证码和密码，打死不外传</li>
+          <li>越是“紧急”，越要停一停核实</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <b>大学生网络安全常识</b> · 校园网络安全宣传单页 · 单文件离线可用，不依赖任何外部资源
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 1. 密码强度检测 ---------- */
+  var pw = document.getElementById("pw");
+  var toggle = document.getElementById("togglePw");
+  var bar = document.getElementById("pwBar");
+  var label = document.getElementById("pwLabel");
+  var tip = document.getElementById("pwTip");
+  var reqItems = Array.prototype.slice.call(document.querySelectorAll("#pwReq li"));
+  var WEAK = ["123456", "12345678", "123456789", "password", "qwerty", "abc123", "111111", "888888", "88888888", "000000", "admin", "iloveyou"];
+  var rules = {
+    len: function (v) { return v.length >= 12; },
+    upper: function (v) { return /[A-Z]/.test(v); },
+    lower: function (v) { return /[a-z]/.test(v); },
+    digit: function (v) { return /[0-9]/.test(v); },
+    symbol: function (v) { return /[^A-Za-z0-9]/.test(v); },
+    norepeat: function (v) { return !WEAK.some(function (w) { return v.toLowerCase().indexOf(w) !== -1; }); }
+  };
+  var STRENGTH = [
+    { p: 0, t: "等待输入", c: "#cbd5e1" },
+    { p: 1, t: "很弱", c: "#ef4444" },
+    { p: 2, t: "较弱", c: "#f97316" },
+    { p: 3, t: "中等", c: "#f59e0b" },
+    { p: 4, t: "较强", c: "#22c55e" },
+    { p: 5, t: "很强", c: "#10b981" }
+  ];
+  function updatePassword() {
+    var v = pw.value;
+    var met = {};
+    var passed = 0;
+    reqItems.forEach(function (li) {
+      var key = li.getAttribute("data-r");
+      met[key] = rules[key](v);
+      if (v.length > 0 && met[key]) passed += 1;
+      li.classList.toggle("ok", v.length > 0 && met[key]);
+    });
+    var level = 0;
+    if (v.length === 0) {
+      level = 0;
+    } else {
+      var coreRules = ["len", "upper", "lower", "digit", "symbol"];
+      var coreHit = coreRules.filter(function (k) { return met[k]; }).length;
+      if (met.norepeat === false) {
+        level = 1;
+      } else if (coreHit <= 1) {
+        level = 1;
+      } else if (coreHit === 2) {
+        level = 2;
+      } else if (coreHit === 3) {
+        level = 3;
+      } else if (coreHit === 4) {
+        level = 4;
+      } else {
+        level = 5;
+      }
+      if (passed >= 6) level = 5;
+    }
+    var s = STRENGTH[level];
+    bar.style.width = (s.p === 0 ? 0 : s.p * 20) + "%";
+    bar.style.background = s.c;
+    label.textContent = s.t;
+    label.style.color = s.p === 0 ? "#64748b" : s.c;
+
+    tip.className = "tip";
+    if (v.length === 0) {
+      tip.textContent = "试着输入一个你常用的密码格式，看看它够不够结实。";
+    } else if (met.norepeat === false) {
+      tip.classList.add("bad");
+      tip.textContent = "这是常见弱密码或包含常见词，几乎瞬间会被字典和撞库破解，换一个吧。";
+    } else if (level >= 4) {
+      tip.classList.add("good");
+      tip.textContent = "不错！这个密码够结实。别忘了给每个重要网站都用不同的密码。";
+    } else {
+      var missing = [];
+      if (!met.len) missing.push("再加长到 12 位以上");
+      if (!met.upper) missing.push("加一个大写字母");
+      if (!met.lower) missing.push("加一个小写字母");
+      if (!met.digit) missing.push("加一个数字");
+      if (!met.symbol) missing.push("加一个特殊符号");
+      tip.textContent = "继续加强：" + (missing.length ? missing.join("、") : "再补充一些随机字符") + "。";
+    }
+  }
+  pw.addEventListener("input", updatePassword);
+  toggle.addEventListener("click", function () {
+    var isPwd = pw.type === "password";
+    pw.type = isPwd ? "text" : "password";
+    toggle.textContent = isPwd ? "隐藏" : "显示";
+    pw.focus();
+  });
+
+  /* ---------- 2. 钓鱼邮件找茬 ---------- */
+  var hotEls = Array.prototype.slice.call(document.querySelectorAll(".hot"));
+  var explain = document.getElementById("phishExplain");
+  var scoreEl = document.getElementById("phishScore");
+  var doneEl = document.getElementById("phishDone");
+  function openHot(el) {
+    var dash = el.getAttribute("data-explain");
+    if (!el.classList.contains("found")) {
+      el.classList.add("found");
+      var found = document.querySelectorAll(".hot.found").length;
+      scoreEl.textContent = found;
+      explain.innerHTML = "<b>可疑点 " + found + "：</b>" + dash;
+      explain.classList.add("show");
+      explain.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (found === hotEls.length) doneEl.classList.add("show");
+    } else {
+      explain.innerHTML = "<b>线索回看：</b>" + dash;
+      explain.classList.add("show");
+    }
+  }
+  hotEls.forEach(function (el) {
+    el.addEventListener("click", function () { openHot(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openHot(el);
+      }
+    });
+  });
+  document.getElementById("phishReset").addEventListener("click", function () {
+    hotEls.forEach(function (el) { el.classList.remove("found"); });
+    scoreEl.textContent = "0";
+    explain.classList.remove("show");
+    doneEl.classList.remove("show");
+  });
+
+  /* ---------- 3. 个人信息自查清单 ---------- */
+  var STORE_KEY = "campus-cyber-checklist-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#checklist input[type=checkbox]"));
+  var ckBar = document.getElementById("ckBar");
+  var ckText = document.getElementById("ckText");
+  function saveState() {
+    try {
+      var state = {};
+      boxes.forEach(function (b) { state[b.getAttribute("data-key")] = b.checked; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* 隐私模式或禁用存储时忽略 */ }
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var state = JSON.parse(raw);
+      boxes.forEach(function (b) {
+        var k = b.getAttribute("data-key");
+        if (state[k]) {
+          b.checked = true;
+          b.closest(".check-item").classList.add("done");
+        }
+      });
+    } catch (e) { /* 忽略损坏数据 */ }
+  }
+  function updateProgress() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    ckBar.style.width = (done / boxes.length * 100) + "%";
+    ckText.textContent = "已完成 " + done + " / " + boxes.length + " 项";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      b.closest(".check-item").classList.toggle("done", b.checked);
+      updateProgress();
+      saveState();
+    });
+  });
+  document.getElementById("ckReset").addEventListener("click", function () {
+    boxes.forEach(function (b) {
+      b.checked = false;
+      b.closest(".check-item").classList.remove("done");
+    });
+    updateProgress();
+    saveState();
+  });
+  loadState();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
