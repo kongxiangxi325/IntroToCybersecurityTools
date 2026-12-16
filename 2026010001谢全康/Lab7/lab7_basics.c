@@ -2,7 +2,7 @@
 
 int main(void) {
     printf("Hello World\n");
-    printf("2026010001\n");
+    printf("Student ID: 2026010001\n");
 
     int number = 7;
     int student_id[10] = {2, 0, 2, 6, 0, 1, 0, 0, 0, 1};
