@@ -614,3 +614,50 @@ assignments:
         lab12_return.png 应来自本人 Kali GDB 操作，能在同一张图中辨认停点 5 执行 ret 前 x/gx $rsp 读出的 0x401976、停点 6 执行 ret 后 rip 回到 0x401976（test+14），以及 continue 后的正常返回提示（含 Getbuf returned 0x1 与 Normal return）。
       - >-
         三张截图均来自本人实际操作，关键文字清晰可辨认即可，允许不同主题、布局、缩放和界面语言；不使用手机拍屏反光模糊或网上截图冒充。
+  Lab13:
+    enabled: true
+    deadline: "2026-12-26T00:00:00+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    min_nonempty_lines: 0
+    allow_extra_files: false
+    report_template: homework/Lab13/Lab13.md
+    required_files:
+      - Lab13.md
+      - imgs/lab13_success.png
+      - imgs/lab13_stack.png
+      - imgs/lab13_stack_ops.png
+      - imgs/lab13_touch2.png
+    template_metrics:
+      enabled: true
+      report_file: Lab13.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab13_success.png
+      - imgs/lab13_stack.png
+      - imgs/lab13_stack_ops.png
+      - imgs/lab13_touch2.png
+    review_points:
+      - >-
+        本次只提交 Lab13.md 和四张指定 PNG 共 5 个文件；姓名和 10 位学号须与登记身份一致，保留模板标题、说明、表格和图片引用（含模板自带的 ../../homework/Lab13/imgs/lab13_stack_compare.png 示意图引用），仅替换填写提示。不提交手册自带示意图、target1/、phase1_input.txt、phase1_input.raw、stack_demo.c 或 stack_demo。
+      - >-
+        第 2.3 节对照表第二行（本次的 phase1_input.raw）须填写完整：执行 ret 前的栈顶内容对应 0x4017c0（或 0x00000000004017c0），执行 ret 后的指令地址与函数名对应 0x4017c0 <touch1>（或 0x4017c0 <touch1+0>），执行 ret 前后 rsp 增加 8 字节。接受等价十六进制与函数名写法。
+      - >-
+        第四节基本信息表 5 项均须填写完整：touch1 入口地址（0x4017c0）、touch1 入口地址的 8 字节小端表示（c0 17 40 00 00 00 00 00，接受大小写与等价分隔写法）、ls -l 显示的 phase1_input.raw 字节数（49 或 49 字节）、touch2 入口地址（0x4017ec）、GDB 中 x/wx &cookie 读出的数值（0x59b997fa 或本人课程包对应值）。
+      - >-
+        第四节 3 道简答题均须填写本人解释，不能留空或保留占位提示：第 1 题结合两次运行在 [停点 5] 执行 ret 前的栈顶读数（0x401976 与 0x4017c0）说明 ret 将栈顶 8 字节送入 rip，因此分别跳转到 0x401976 <test+14> 与 0x4017c0 <touch1>；第 2 题说明 hex2raw 在 48 个数据字节末尾附加 1 字节换行符 0a 故文件占 49 字节，若只写 40 个 41，Gets 在末尾补上的第 41 字节结束符 00 会越界写到原返回地址最低字节位置（如 0x5561dca0），把原返回地址 0x401976 的最低字节 76 覆盖为 00（不会保持不变）；第 3 题结合 touch2 的 cmp 指令说明 ret 只改变 rip 和 rsp 而不会把 edi 设为 cookie，因此仅改返回地址无法保证通过参数检查，并指出 pop rdi 会从栈顶读出 8 字节送入 rdi 且使 rsp 增加 8 字节。接受简短、口语化或等价表述；文本审核不因看不到截图判缺少视觉证据。
+      - >-
+        迟交由系统按 tiered 分段规则自动限制成绩上限，不阻止合并；文本审核只检查作业内容本身是否完整准确，严禁以超过截止时间、推送时间晚于截止时间为由判定 FAIL，也不要将报告模板中的截止时间说明当成内容驳回依据。
+    vision_review_points:
+      - >-
+        lab13_success.png 应来自本人 Kali 终端，能辨认 ./ctarget -q -i phase1_input.raw 命令以及 Touch1!: You called touch1() 与 Valid solution for level 1 with target ctarget 两行输出。
+      - >-
+        lab13_stack.png 应来自本人 Kali GDB 操作，能辨认停在 [停点 4]（0x4017b4，getbuf+12）、当前 rsp 值，以及 x/6gx $rsp（前 5 个 8 字节单元为 0x4141414141414141、第 6 个单元为 0x00000000004017c0）和 x/gx $rsp+0x28（0x00000000004017c0）的输出。
+      - >-
+        lab13_stack_ops.png 应来自本人 Kali GDB 调试 stack_demo 的实际画面，能辨认 push 0x12345678 后 x/gx $rsp 读出 0x0000000012345678、pop rdi 执行后 $rdi 变为 0x12345678 且 rsp 增加 8，以及 ret 前 x/gx $rsp 的返回地址和执行 ret 后 rip 跳回 <main+...>（地址与栈顶读数一致且 rsp 增加 8）。允许不同终端布局与合理滚动差异，关键验证步骤清晰可辨认即可。
+      - >-
+        lab13_touch2.png 应来自本人 Kali GDB 操作，能在同一张图中辨认 disassemble touch2 输出中的函数入口地址（0x4017ec）和 cmp 指令（与 <cookie> 比较），以及 x/wx &cookie 读出的非零 8 位十六进制数值（如 0x59b997fa）。
+      - >-
+        四张截图均来自本人实际操作，关键文字清晰可辨认即可，允许不同主题、布局、缩放和界面语言；不使用手机拍屏反光模糊或网上截图冒充。
